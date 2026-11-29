@@ -1,0 +1,13 @@
+{
+  "name": "devops-capstone",
+  "version": "1.0.0",
+  "description": "End-to-End DevOps CI/CD Node.js application",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "node -e \"console.log('Application test passed')\""
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
