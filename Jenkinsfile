@@ -46,5 +46,20 @@ pipeline {
                 }
             }
         }
+
+        stage('Deploy to EC2') {
+            steps {
+                sh '''
+                    docker pull $DOCKER_IMAGE:latest
+                    docker rm -f capstone-container || true
+                    docker run -d --restart unless-stopped \
+                        --name capstone-container \
+                        -p 3000:3000 \
+                        $DOCKER_IMAGE:latest
+                    sleep 5
+                    curl -fsS http://localhost:3000/health
+                '''
+            }
+        }
     }
 }
